@@ -11,7 +11,7 @@ def local_stiffness(r1, r2, r3):
     M = (A / 12) * (np.ones((3,3)) + np.eye(3))
     return S, M
 
-def global_stiffness(V, T):
+def get_FEM_Mats(V, T):
     Nv = V.shape[0]
     Nt = T.shape[0]
     I, J, Svals, Mvals = [], [], [], []
