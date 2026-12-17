@@ -12,7 +12,7 @@ Figure 1 shows the finite element solution $$u_{FEM}$$ to $$\Delta u = - \cos {\
 | :-: |
 | *Figure 2: Convergence of the FEM solution* |
 
-Figure 2 shows the log-log plot shows the $$L^2$$ error $$\| u_{ex} - u_{FEM} \|_2$$ against the minimum edge length h as the icosphere is refined, with each refinement roughly halving h. The dashed line shows the reference $$O(h^2)$$ rate. The error drops from about $$1.6 \times 10^{-1}$$ on the coarst mesh to about $$3 \times 10^{-3}$$ on the finest, and the data runs nearly parallel to the reference slope.
+Figure 2 shows the log-log plot shows the $$L^2$$ error $$\| u_{ex} - u_{FEM} \|_2$$ against the minimum edge length h as the icosphere is refined, with each refinement roughly halving h. The dashed line shows the reference $$O(h^2)$$ rate. The error drops from about $$1.6 \times 10^{-1}$$ on the coarst mesh to about $$3 \times 10^{-3}$$ on the finest, and the data runs nearly parallel to the reference slope of $$O(h^2)$$.
 
 | ![Heat Map](figures/heart.png) |
 | :-: |
