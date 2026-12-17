@@ -27,24 +27,34 @@ f = heart(V, center)
 u = np.zeros(V.shape[0])
 
 dt =  1e-2
-kappa = 1.0
+kappa = 1.5
 N_steps = 300
 A = (M + dt * S + dt * kappa * M).tocsc()
 solve = spla.factorized(A)
-fig = plt.figure(figsize=(12, 3))
+fig = plt.figure(figsize=(13, 3))
 plottedvals = [1, 50, 100, 200, 300]
 
-for n in range(N_steps+1):
+snapshots = {}
+for n in range(N_steps + 1):
     u = solve(M @ (u + dt * f))
-    
     if n in plottedvals:
-        print(n)
-        ax = fig.add_subplot(1, len(plottedvals), plottedvals.index(n) + 1, projection='3d')
-        surf = ax.plot_trisurf(V[:, 0], V[:, 1], V[:, 2], triangles=T, cmap='viridis', edgecolor='none')
-        surf.set_array(u[T].mean(axis=1))
-        surf.set_clim(0, u.max())
-        ax.set_title(f"t = {n*dt:.2f}")
-        ax.set_box_aspect([1, 1, 1]); ax.axis('off')
+        snapshots[n] = u.copy()
+
+vmax = max(s.max() for s in snapshots.values())
+
+for i, n in enumerate(plottedvals):
+    ax = fig.add_subplot(1, len(plottedvals), i + 1, projection='3d')
+    surf = ax.plot_trisurf(V[:, 0], V[:, 1], V[:, 2], triangles=T,
+                           cmap='viridis', edgecolor='none')
+    surf.set_array(snapshots[n][T].mean(axis=1))
+    surf.set_clim(0, vmax)
+    ax.set_title(f"t = {n*dt:.2f}")
+    ax.set_box_aspect([1, 1, 1]); ax.axis('off')
+
+fig.suptitle(r"Heat Equation on the Sphere with a Heart-Shaped Source", fontsize=13)
+fig.subplots_adjust(right=0.9, top=0.8)
+cax = fig.add_axes([0.92, 0.2, 0.012, 0.6])
+fig.colorbar(surf, cax=cax, label='u')
 
 
 plt.show()

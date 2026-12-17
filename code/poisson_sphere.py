@@ -39,7 +39,9 @@ ax = fig.add_subplot(projection='3d')
 cosV = np.abs(u)[:, None] * V
 surf = ax.plot_trisurf(cosV[:, 0], cosV[:, 1], cosV[:, 2], triangles=T, cmap='viridis', edgecolor='none')
 surf.set_array(u[T].mean(axis=1))
-
+plt.title('FEM Solution on the Unit Sphere')
+plt.xlabel('x')
+plt.ylabel('y')
 fig.colorbar(surf, ax=ax, label='u')
 ax.set_box_aspect([0.5, 0.5, 1])
 plt.show()
@@ -55,6 +57,7 @@ plt.ylim(0, 1)
 
 plt.xlabel('min edge length (h)')
 plt.ylabel('error')
+plt.title('Convergence of the FEM Solution')
 plt.grid(True, which='both', alpha=0.3)
 plt.legend()
 plt.show()
